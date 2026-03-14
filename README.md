@@ -24,8 +24,5 @@
 
 ### คือกราฟนะมันจะขึ้นแบบรายสัปดาห์นะ
 
-### Link เว็บนะแบบ deploy นะ 
-**URL:** [NutriTrack](https://drive.google.com/drive/folders/1_9QkQrMpEvhdizH-uBiT29HEufnSB_-Y?usp=sharing)
-
 พิมพ์ Message ว่า "Add README file"
 กด Commit แล้วกด Sync Changes
