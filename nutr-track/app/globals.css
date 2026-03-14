@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* ตั้งค่า style พื้นฐานให้กับทั้งโปรเจกต์ (สีพื้นหลัง ฟอนต์) */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #e3f8ec;
+  color: #1f2937;
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+  /* เพิ่มช่องไฟระหว่างบรรทัดให้อ่านง่ายขึ้น */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem;
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  /* พื้นหลังด้านล่างเบลอๆ */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
