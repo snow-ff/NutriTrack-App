@@ -18,7 +18,14 @@
 3. พิมพ์ `npm start` เพื่อรันโปรเจกต์ 
 
 ### หลังจากกลับมาได้แบบปกติเหมือนเดิมละให้ทำ
-- cd nutr-track(ชื่อไฟล์)
-- npm run dev
+- `cd nutr-track`(ชื่อไฟล์)
+- `npm run dev` มันจะเป็นการรันเปิด http://localhost:3000 แบบนี้นะเพื่อเปิดหน้าเว็บนะ
+
 
 ### คือกราฟนะมันจะขึ้นแบบรายสัปดาห์นะ
+
+### Link เว็บนะแบบ deploy นะ 
+**URL:** [NutriTrack](https://drive.google.com/drive/folders/1_9QkQrMpEvhdizH-uBiT29HEufnSB_-Y?usp=sharing)
+
+พิมพ์ Message ว่า "Add README file"
+กด Commit แล้วกด Sync Changes
