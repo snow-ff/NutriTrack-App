@@ -18,7 +18,7 @@ import EntriesPage from "../my-pager/EntriesPage";
 type User = { uid: string; displayName?: string; email?: string };
 type Entry = { id: string; date: string; meal: string; category: string; food: string; notes?: string };
 
-// LOGIC: จัดการสถานะระบบและข้อมูลหลักของแอป
+// LOGIC: จัดการสถานะระบบและข้อมูลหลักของแอป 
 export default function NutriTrack() {
   // 1. STATES จัดการข้อมูลหลักของแอป 
   const [user, setUser] = useState<User | null>(null);
@@ -108,7 +108,7 @@ export default function NutriTrack() {
           {page === "home" && <HeroSection entries={entries} setPage={setPage} />}
           {page === "dashboard" && <Dashboard entries={entries} />}
           {page === "entries" && <EntriesPage entries={entries} 
-            uid={user.uid} onAddEntry={handleAddEntry} onEditEntry={handleEditEntry} onDeleteEntry={handleDeleteEntry} />}
+            uid={user.uid} onAddEntry={handleAddEntry} onEditEntry={handleEditEntry} onDeleteEntry={handleDeleteEntry} setPage={setPage} />}
         </section>
 
       </main>

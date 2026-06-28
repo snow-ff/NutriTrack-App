@@ -4,11 +4,11 @@ import EntryForm from "../components/logic/EntryForm";
 import ExportModal from "../components/logic/ExportModal";
 import { MealBadge, CatTag } from "../components/ui/CommonUI";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEdit, faTrash, faPlus, faSearch, faFileExport } from "@fortawesome/free-solid-svg-icons";
+import { faEdit, faTrash, faPlus, faSearch, faFileExport, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 const PER = 7;
 
-export default function EntriesPage({ entries, uid, onAddEntry, onEditEntry, onDeleteEntry }) {
+export default function EntriesPage({ entries, uid, onAddEntry, onEditEntry, onDeleteEntry, setPage }) {
   // LOGIC ฟังก์ชันต่างๆ ที่ใช้คำนวณและจัดการข้อมูล จะรวมอยู่ตรงนี้ทั้งหมด (ห้ามแก้โค้ดส่วนนี้)
   const [search, setSearch] = useState("");
   const [curPage, setCurPage] = useState(1);
@@ -37,9 +37,18 @@ export default function EntriesPage({ entries, uid, onAddEntry, onEditEntry, onD
   // UI/ตกแต่ง
   return (
     <>
-      <div className="max-w-[1200px] mx-auto px-6 pt-6 pb-2">
-        <h1 className="font-bold text-2xl text-slate-800 m-0">Food Entries</h1>
-        <p className="text-slate-500 text-sm mt-1 mb-0">จัดการการกินของคุณ</p>
+      <div className="max-w-[1200px] mx-auto px-6 pt-6 pb-2 flex justify-between items-center">
+        <div>
+          <h1 className="font-bold text-2xl text-slate-800 m-0">Food Entries</h1>
+          <p className="text-slate-500 text-sm mt-1 mb-0">จัดการการกินของคุณ</p>
+        </div>
+        <button 
+          onClick={() => setPage("dashboard")}
+          className="flex items-center gap-2 bg-white text-slate-600 hover:text-green-700 border border-slate-200 hover:border-green-300 rounded-lg px-4 py-2 text-sm font-semibold transition-all shadow-sm hover:shadow cursor-pointer group"
+        >
+          <FontAwesomeIcon icon={faArrowLeft} className="text-xs text-slate-400 group-hover:text-green-600 transition-transform group-hover:-translate-x-0.5" />
+          <span>Dashboard</span>
+        </button>
       </div>
 
       <div className="max-w-[1200px] mx-auto px-6 pb-8">
@@ -82,7 +91,7 @@ export default function EntriesPage({ entries, uid, onAddEntry, onEditEntry, onD
                   <tbody>
                     {rows.map(e => (
                       <tr key={e.id} className="border-b border-slate-100 hover:bg-slate-50">
-                        <td className="p-3 truncate"><span className="bg-slate-200 rounded px-2 py-1 text-xs">{e.date}</span></td>
+                        <td className="p-3 truncate"><span className="bg-slate-100 border border-slate-200 text-slate-600 rounded-full px-2.5 py-0.5 text-xs font-semibold">{e.date}</span></td>
                         <td className="p-3 truncate"><MealBadge meal={e.meal} /></td>
                         <td className="p-3 truncate"><CatTag cat={e.category} /></td>
                         <td className="p-3 font-medium text-sm truncate" title={e.food}>{e.food}</td>
